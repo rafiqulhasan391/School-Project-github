@@ -1,0 +1,79 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+
+<div class="container my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="mb-0">Class Routine</h2>
+                <small class="text-muted">Total:{{page_obj.paginator.count}}</small>
+            </div>
+            <a href="{% url 'routine_create' %}" class="btn btn-success">Add Routine</a>
+        </div>
+    filter:
+    
+    <div class="py-3">
+        <a href="{% url 'routine' %}" class="btn btn-primary">All</a>
+        <a href="{% url 'routine' %}?day=sunday" class="btn btn-primary">Sunday</a>
+        <a href="{% url 'routine' %}?day=monday" class="btn btn-primary">Monday</a>
+    </div>
+
+
+    {% if routine %}
+    <div class="row">
+        {% for routine in routine %}
+        <div class="col-md-3">
+
+            <div class="card" style="width: 16rem;">
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ routine.day }}</h5>
+                    <p class="card-text">{{ routine.class_name }}</p>
+                    <p class="card-text">{{ routine.teacher }}</p>
+                    <p class="card-text"> {{routine.room}} </p>
+                    
+
+                </div>
+                <a href="{% url 'routine_detail' routine.pk %}" class="btn btn-primary">View</a></br>
+                <a href="{% url 'routine_update' routine.pk %}" class="btn btn-primary">Update</a></br>
+                <a href="{% url 'routine_delete' routine.pk %}" class="btn btn-primary">Delete</a>
+                
+
+                
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        {%endfor%}
+    </div>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center align-items-center gap-2">
+            {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link"
+                    href="{% url 'routine' %}?page={{page_obj.previous_page_number}}">Previous</a></li>
+            {% endif %}
+
+            Showing Page {{page_obj.number}} of {{page_obj.paginator.num_pages}}
+
+            {%if page_obj.has_next%}
+            <li class="page-item"><a class="page-link"
+                    href="{% url 'routine' %}?page={{page_obj.next_page_number}}">Next</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    {%else%}
+    <h5 class="py-5 px-5 text-center text-danger">No Data Found</h5>
+    {%endif%}
+</div>
+
+{% endblock %}

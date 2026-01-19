@@ -1,0 +1,7 @@
+<h4>Are you sure you want to delete this notice?</h4>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'routine' %}">Cancel</a>
+</form>

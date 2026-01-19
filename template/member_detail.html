@@ -1,0 +1,31 @@
+<div class="container my-5">
+    <div class="row justify-content-center">
+        
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                
+                <img src="{{ member.photo.url }}" 
+                     class="card-img-top" 
+                     style="height:180px; object-fit:cover;" 
+                     alt="Member Photo">
+
+                <div class="card-body d-flex flex-column text-center">
+                    <h5 class="card-title">{{ member.name }}</h5>
+                    <p class="mb-1"><strong>{{ member.designation }}</strong></p>
+                    <p class="text-muted">{{ member.department }}</p>
+
+                    {% if member.phone %}
+                        <span class="badge bg-primary mb-3">{{ member.phone }}</span>
+                    {% endif %}
+
+                    <div class="mt-auto">
+                        <a href="{% url 'member_detail' member.pk %}" class="btn btn-outline-primary btn-sm">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

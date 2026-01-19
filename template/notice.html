@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-4">
+
+    <!-- Filter Section -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <span class="fw-bold">Filter:</span>
+        <a href="{% url 'notices' %}" class="btn btn-outline-primary btn-sm">All</a>
+        <a href="{% url 'notices' %}?type=holiday" class="btn btn-outline-success btn-sm">Holiday</a>
+        <a href="{% url 'notices' %}?type=exam" class="btn btn-outline-warning btn-sm">Exam</a>
+        <a href="{% url 'notices' %}?type=administration" class="btn btn-outline-danger btn-sm">Administration</a>
+    </div>
+
+    <!-- Create Button -->
+    <div class="text-end mb-3">
+        <a href="{% url 'notice_create' %}" class="btn btn-success">+ Create Notice</a>
+    </div>
+
+    {% if notices %}
+    <div class="row g-4">
+
+        {% for notice in notices %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ notice.photo.url }}" class="card-img-top" style="height:180px; object-fit:cover;" alt="">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ notice.name }}</h5>
+                    <p class="text-muted mb-1">{{ notice.notice_type }}</p>
+                    <span class="badge bg-info mb-3">{{ notice.department_type }}</span>
+
+                    <div class="mt-auto d-flex flex-wrap gap-1">
+                        <a href="{% url 'notice_detail' notice.pk %}" class="btn btn-sm btn-primary">View</a>
+                        <a href="{% url 'notice_update' notice.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'notice_delete' notice.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <p class="text-center text-muted">No notices found.</p>
+    {% endif %}
+
+    <!-- Pagination -->
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center align-items-center gap-2">
+
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="{% url 'notices' %}?page={{ page_obj.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{% url 'notices' %}?page={{ page_obj.next_page_number }}">Next</a>
+            </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+
+</div>
+
+{% endblock %}
